@@ -1,6 +1,13 @@
+
 #include <Arduino.h>
 
 #define LED_PIN 2
+
+unsigned long previousMillis = 0;
+
+const unsigned long interval = 1000;
+
+int ledState = LOW;
 
 void setup()
 {
@@ -9,9 +16,14 @@ void setup()
 
 void loop()
 {
-    digitalWrite(LED_PIN, HIGH);
-    delay(1000);
+    unsigned long currentMillis = millis();
 
-    digitalWrite(LED_PIN, LOW);
-    delay(1000);
+    if (currentMillis - previousMillis >= interval)
+    {
+        previousMillis = currentMillis;
+
+        ledState = !ledState;
+
+        digitalWrite(LED_PIN, ledState);
+    }
 }
